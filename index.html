@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>موقع الأفلام</title>
+  <style>
+    body { font-family: Tahoma; background: #111; color: #fff; margin: 0; }
+    header { background: #222; padding: 20px; text-align: center; }
+    .movie-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; padding: 20px; }
+    .movie-card { background: #222; padding: 10px; border-radius: 8px; text-align: center; }
+    .movie-card img { width: 100%; border-radius: 8px; }
+    .movie-card h3 { margin: 10px 0 5px; }
+    .movie-card p { color: #aaa; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎬 أحدث الأفلام</h1>
+  </header>
+  <div class="movie-grid" id="movies"></div>
+
+  <script>
+    const movies = [
+      { title: "فيلم 1", year: "2026", poster: "poster1.jpg", description: "ملخص الفيلم الأول" },
+      { title: "فيلم 2", year: "2026", poster: "poster2.jpg", description: "ملخص الفيلم الثاني" }
+    ];
+
+    const container = document.getElementById("movies");
+    movies.forEach(movie => {
+      const card = document.createElement("div");
+      card.className = "movie-card";
+      card.innerHTML = `
+        <img src="${movie.poster}" alt="${movie.title}">
+        <h3>${movie.title}</h3>
+        <p>${movie.year}</p>
+      `;
+      container.appendChild(card);
+    });
+  </script>
+</body>
+</html>
